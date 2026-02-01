@@ -18,8 +18,7 @@ public class Course {
     private Integer duration;
 
     // One-to-Many
-    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL)
-    @JsonManagedReference
+    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<Lesson> lessons;
 
     // Many-to-Many
@@ -29,7 +28,6 @@ public class Course {
             joinColumns = @JoinColumn(name = "course_id"),
             inverseJoinColumns = @JoinColumn(name = "instructor_id")
     )
-    @JsonManagedReference
     private Set<Instructor> instructors;
 
     // getters & setters

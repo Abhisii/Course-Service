@@ -16,4 +16,7 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
             nativeQuery = true
     )
     List<Course> findLongDurationCourses(@Param("duration") int duration);
+
+    boolean existsByTitle(String title);
+
 }

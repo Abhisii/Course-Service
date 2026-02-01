@@ -17,7 +17,6 @@ public class Instructor {
     private String expertise;
 
     @ManyToMany(mappedBy = "instructors")
-    @JsonBackReference
     private Set<Course> courses;
 
     // getters & setters

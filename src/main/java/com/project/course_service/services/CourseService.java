@@ -1,5 +1,8 @@
 package com.project.course_service.services;
 
+import com.project.course_service.dto.CourseRequestDTO;
+import com.project.course_service.dto.CourseResponseDTO;
+import com.project.course_service.dto.LessonRequestDTO;
 import com.project.course_service.entity.Course;
 import com.project.course_service.entity.Lesson;
 
@@ -7,13 +10,13 @@ import java.util.List;
 
 public interface CourseService {
 
-    Course createCourse(Course course);
+    CourseResponseDTO createCourse(CourseRequestDTO course);
 
     Course getCourse(Long id);
 
     List<Course> getByCategory(String category);
 
-    Course addLesson(Long courseId, Lesson lesson);
+    CourseResponseDTO addLesson(Long courseId, LessonRequestDTO lesson);
 
     Course addInstructor(Long courseId, Long instructorId);
 }
